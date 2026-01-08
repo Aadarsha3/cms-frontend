@@ -1,7 +1,3 @@
-import React from "react";
-
-function layout() {
-  return <div>layout</div>;
+export default function Layout({ children }) {
+  return <section>{children}</section>;
 }
-
-export default layout;
