@@ -1,58 +1,59 @@
 "use client";
+import { Box, Button, TextField, Typography } from "@mui/material";
+import { useState } from "react";
 
-import { Box, Button } from "@mui/material";
-import { useRouter } from "next/navigation";
+function LoginForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-export default function LoginPage() {
-  const router = useRouter();
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    router.push("/dashboard");
-  };
+  function handleSubmit(event) {
+    event.preventDefault();
+    console.log("email : ", email);
+    console.log("Password : ", password);
+  }
 
   return (
     <Box
       component="form"
-      onSubmit={handleLogin}
+      onSubmit={handleSubmit}
       sx={{
+        backgroundColor: "white",
+        color: "black",
+        padding: "25px",
+        maxWidth: 400,
+        margin: "40px auto",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100vh",
+        gap: 2,
       }}
     >
-      <label>Username</label>
-      <input
-        style={{
-          margin: "10px",
-          padding: "10px",
-          border: "2px solid blue",
-        }}
-        type="text"
-        aria-label="username"
-        placeholder="Enter Username or ID"
+      <Typography>Login Page</Typography>
+
+      <TextField
+        value={email}
+        name="email"
+        label="Email"
+        type="email"
+        required
+        onChange={(e) => setEmail(e.target.value)}
       />
-      <label>password</label>
-      <input
-        style={{
-          margin: "10px",
-          padding: "10px",
-          border: "2px solid blue",
-        }}
+
+      <TextField
+        value={password}
+        name="password"
+        label="Password"
         type="password"
-        aria-label="password"
-        placeholder="Enter Password"
+        required
+        onChange={(e) => setPassword(e.target.value)}
       />
 
-      {/* <Link href="/dashboard">
-     <Button variant="contained">Log IN</Button>
-      </Link> */}
-
-      <Button variant="contained" type="submit">
-        Log IN
+      <Button type="submit" variant="contained">
+        Login
       </Button>
     </Box>
   );
+}
+
+export default function LoginPage() {
+  return <LoginForm />;
 }
